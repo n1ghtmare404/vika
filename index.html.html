@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>для тебя ✨</title>
+<style>
+  :root{
+    --deep:#02040f;
+    --blue1:#0a1a4f;
+    --blue2:#1d3fbf;
+    --ice:#7fb2ff;
+    --glow:#a8ccff;
+    --white:#f4f8ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;overflow:hidden;}
+  body{
+    background:var(--deep);
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    color:var(--white);
+    transition:background 2.5s ease;
+  }
+
+  /* ---------- первая сцена ---------- */
+  #scene1{
+    position:fixed;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:34px;z-index:10;
+    transition:opacity 1.6s ease, filter 1.6s ease;
+    background:radial-gradient(circle at 50% 40%, rgba(29,63,191,.12), transparent 60%), var(--deep);
+  }
+  #scene1.hidden{opacity:0;filter:blur(14px);pointer-events:none;}
+
+  .title{
+    font-size:clamp(22px,4.5vw,42px);
+    font-weight:300;letter-spacing:.35em;text-transform:lowercase;
+    color:#c9d9ff;text-shadow:0 0 24px rgba(127,178,255,.45);
+    animation:breathe 4s ease-in-out infinite;
+    text-align:center;padding:0 20px;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.75;text-shadow:0 0 14px rgba(127,178,255,.3);}
+    50%{opacity:1;text-shadow:0 0 34px rgba(127,178,255,.7);}
+  }
+
+  .input-wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;}
+  #dateInput{
+    background:rgba(127,178,255,.06);
+    border:1px solid rgba(127,178,255,.35);
+    border-radius:14px;
+    padding:14px 20px;
+    color:var(--white);font-size:17px;letter-spacing:.12em;
+    text-align:center;outline:none;width:220px;
+    transition:.3s;
+  }
+  #dateInput::placeholder{color:rgba(200,220,255,.35);letter-spacing:.08em;}
+  #dateInput:focus{border-color:var(--ice);box-shadow:0 0 24px rgba(127,178,255,.25);}
+  #dateInput.shake{animation:shake .5s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%,60%{transform:translateX(-9px);}
+    40%,80%{transform:translateX(9px);}
+  }
+  #goBtn{
+    background:linear-gradient(135deg,#1d3fbf,#4f7dff);
+    border:none;border-radius:14px;padding:14px 26px;
+    color:#fff;font-size:16px;letter-spacing:.15em;cursor:pointer;
+    box-shadow:0 0 22px rgba(79,125,255,.35);
+    transition:.3s;
+  }
+  #goBtn:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(127,178,255,.6);}
+  #hint{
+    font-size:13px;color:rgba(168,204,255,.4);letter-spacing:.1em;
+    min-height:18px;opacity:0;transition:.4s;
+  }
+  #hint.show{opacity:1;}
+
+  /* ---------- вторая сцена ---------- */
+  #scene2{
+    position:fixed;inset:0;z-index:5;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;
+    opacity:0;pointer-events:none;transition:opacity 2.2s ease;
+  }
+  #scene2.visible{opacity:1;pointer-events:auto;}
+
+  body.bloomed{
+    background:linear-gradient(180deg,#03071c 0%,#071238 45%,#123087 100%);
+  }
+  .aurora{
+    position:fixed;inset:-20%;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(79,125,255,.28), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 80% 25%, rgba(127,178,255,.22), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(29,63,191,.35), transparent 65%);
+    filter:blur(30px);
+    animation:auroraMove 14s ease-in-out infinite alternate;
+    opacity:0;transition:opacity 3s ease;
+  }
+  body.bloomed .aurora{opacity:1;}
+  @keyframes auroraMove{
+    from{transform:translate(-3%,-2%) scale(1);}
+    to{transform:translate(3%,3%) scale(1.08);}
+  }
+
+  #snow{position:fixed;inset:0;z-index:2;pointer-events:none;}
+
+  .greeting{
+    position:relative;z-index:6;max-width:760px;
+  }
+  .hny{
+    font-size:clamp(34px,7vw,72px);
+    font-weight:200;letter-spacing:.18em;
+    color:#eaf2ff;
+    text-shadow:0 0 40px rgba(127,178,255,.9),0 0 90px rgba(79,125,255,.6);
+    margin-bottom:42px;
+  }
+  .line{
+    font-size:clamp(17px,2.6vw,25px);
+    font-weight:300;line-height:1.75;letter-spacing:.04em;
+    color:#d8e6ff;
+    text-shadow:0 0 18px rgba(127,178,255,.35);
+    margin-bottom:20px;
+    opacity:0;transform:translateY(28px);filter:blur(8px);
+    transition:opacity 1.4s ease,transform 1.4s ease,filter 1.4s ease;
+  }
+  .line.show{opacity:1;transform:translateY(0);filter:blur(0);}
+  .line.accent{
+    margin-top:34px;
+    font-size:clamp(22px,3.6vw,34px);
+    color:var(--glow);
+    text-shadow:0 0 30px rgba(168,204,255,.8);
+    font-style:italic;
+  }
+  .heart{
+    display:inline-block;color:#9dc3ff;font-style:normal;
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);text-shadow:0 0 20px rgba(157,195,255,.8);}
+    50%{transform:scale(1.25);text-shadow:0 0 45px rgba(157,195,255,1);}
+  }
+  .sign{
+    margin-top:46px;font-size:15px;letter-spacing:.3em;
+    color:rgba(168,204,255,.55);opacity:0;transition:opacity 2s ease 1s;
+  }
+  .sign.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- первая сцена -->
+<div id="scene1">
+  <div class="title">день, когда я тебе написал</div>
+  <div class="input-wrap">
+    <input id="dateInput" type="text" inputmode="numeric" placeholder="введи дату" autocomplete="off">
+    <button id="goBtn">✦</button>
+  </div>
+  <div id="hint">кажется, не та дата… подумай ещё раз</div>
+</div>
+
+<!-- вторая сцена -->
+<div class="aurora"></div>
+<canvas id="snow"></canvas>
+<div id="scene2">
+  <div class="greeting">
+    <div class="hny">С Новым Годом ✨</div>
+    <div class="line">Я очень ждал этого момента — и вот он наступил.</div>
+    <div class="line">Я безмерно рад, что в этот Новый год мы можем поздравить друг друга.</div>
+    <div class="line">Пусть всё, о чём ты мечтаешь, обязательно сбудется. Ты заслуживаешь самого лучшего.</div>
+    <div class="line accent">А ещё… ты мне очень нравишься <span class="heart">♡</span></div>
+    <div class="sign">— тот, кто написал тебе 27.11</div>
+  </div>
+</div>
+
+<script>
+const scene1 = document.getElementById('scene1');
+const scene2 = document.getElementById('scene2');
+const input  = document.getElementById('dateInput');
+const hint   = document.getElementById('hint');
+const btn    = document.getElementById('goBtn');
+
+const RIGHT_DAY = 27, RIGHT_MONTH = 11;
+
+function tryDate(){
+  const raw = input.value.trim();
+  if(!raw){ shake(); return; }
+  const nums = raw.match(/\d+/g);
+  if(nums && nums.length >= 2){
+    let a = parseInt(nums[0],10), b = parseInt(nums[1],10);
+    if(a === RIGHT_DAY && b === RIGHT_MONTH){ bloom(); return; }
+  }
+  shake();
+}
+
+function shake(){
+  input.classList.remove('shake'); void input.offsetWidth;
+  input.classList.add('shake');
+  hint.classList.add('show');
+  setTimeout(()=>hint.classList.remove('show'), 2600);
+  input.value=''; input.focus();
+}
+
+let bloomed = false;
+function bloom(){
+  if(bloomed) return; bloomed = true;
+  scene1.classList.add('hidden');
+  document.body.classList.add('bloomed');
+  setTimeout(()=>{ scene2.classList.add('visible'); revealLines(); startSnow(); }, 900);
+}
+
+function revealLines(){
+  const lines = document.querySelectorAll('.line,.sign');
+  let t = 600;
+  lines.forEach(el=>{
+    setTimeout(()=>el.classList.add('show'), t);
+    t += 1500;
+  });
+}
+
+/* --- снегопад в синих тонах --- */
+function startSnow(){
+  const c = document.getElementById('snow');
+  const ctx = c.getContext('2d');
+  let W,H,flakes=[],stars=[];
+  function resize(){
+    W = c.width = innerWidth; H = c.height = innerHeight;
+  }
+  resize(); addEventListener('resize', resize);
+
+  for(let i=0;i<140;i++){
+    flakes.push({
+      x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+      r:Math.random()*2.6+0.8,
+      s:Math.random()*0.7+0.3,
+      drift:Math.random()*1.2-0.6,
+      a:Math.random()*0.5+0.3
+    });
+  }
+  for(let i=0;i<80;i++){
+    stars.push({
+      x:Math.random()*innerWidth, y:Math.random()*innerHeight*0.7,
+      r:Math.random()*1.4+0.4,
+      p:Math.random()*Math.PI*2,
+      sp:Math.random()*0.02+0.008
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // звёзды
+    for(const st of stars){
+      st.p += st.sp;
+      const tw = (Math.sin(st.p)+1)/2;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(168,204,255,${0.15+tw*0.55})`;
+      ctx.shadowColor = 'rgba(127,178,255,.9)';
+      ctx.shadowBlur = 8*tw;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    // снежинки
+    for(const f of flakes){
+      f.y += f.s; f.x += f.drift + Math.sin(f.y*0.01)*0.3;
+      if(f.y > H+5){ f.y = -5; f.x = Math.random()*W; }
+      if(f.x > W+5) f.x = -5; if(f.x < -5) f.x = W+5;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(200,222,255,${f.a})`;
+      ctx.shadowColor = 'rgba(127,178,255,.8)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+input.addEventListener('keydown', e=>{ if(e.key==='Enter') tryDate(); });
+btn.addEventListener('click', tryDate);
+input.focus();
+</script>
+</body>
+</html>
