@@ -167,7 +167,7 @@
   <div class="greeting">
     <div class="hny">С Новым Годом ✨</div>
     <div class="line">Я очень ждал этого момента — и вот он наступил.</div>
-    <div class="line">Я безмерно рад, что в этот Новый год мы можем поздравить друг друга.</div>
+    <div class="line">Я рад, что в этот Новый год мы можем поздравить друг друга.</div>
     <div class="line">Пусть всё, о чём ты мечтаешь, обязательно сбудется. Ты заслуживаешь самого лучшего.</div>
     <div class="line accent">А ещё… ты мне очень нравишься <span class="heart">♡</span></div>
     <div class="sign">— тот, кто написал тебе 27.11</div>
@@ -186,6 +186,7 @@ const RIGHT_DAY = 27, RIGHT_MONTH = 11;
 function tryDate(){
   const raw = input.value.trim();
   if(!raw){ shake(); return; }
+  if(raw.replace(/\D/g,'') === '2711'){ bloom(); return; }
   const nums = raw.match(/\d+/g);
   if(nums && nums.length >= 2){
     let a = parseInt(nums[0],10), b = parseInt(nums[1],10);
