@@ -141,11 +141,6 @@
     0%,100%{transform:scale(1);text-shadow:0 0 20px rgba(157,195,255,.8);}
     50%{transform:scale(1.25);text-shadow:0 0 45px rgba(157,195,255,1);}
   }
-  .sign{
-    margin-top:46px;font-size:15px;letter-spacing:.3em;
-    color:rgba(168,204,255,.55);opacity:0;transition:opacity 2s ease 1s;
-  }
-  .sign.show{opacity:1;}
 </style>
 </head>
 <body>
@@ -170,7 +165,6 @@
     <div class="line">Я рад, что в этот Новый год мы можем поздравить друг друга.</div>
     <div class="line">Пусть всё, о чём ты мечтаешь, обязательно сбудется. Ты заслуживаешь самого лучшего.</div>
     <div class="line accent">А ещё… ты мне очень нравишься <span class="heart">♡</span></div>
-    <div class="sign">— тот, кто написал тебе 27.11</div>
   </div>
 </div>
 
@@ -212,7 +206,7 @@ function bloom(){
 }
 
 function revealLines(){
-  const lines = document.querySelectorAll('.line,.sign');
+  const lines = document.querySelectorAll('.line');
   let t = 600;
   lines.forEach(el=>{
     setTimeout(()=>el.classList.add('show'), t);
